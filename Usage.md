@@ -1,0 +1,6 @@
+All functions provided by KtUniversalis are provided by the `KtUniversalisClient` Object. As it is an Object, it does not need to be instantiated.
+
+```kotlin
+val carrotPudding = arrayOf(38264).toIntArray()
+val marketBoardCurrentData = KtUniversalisClient.getMarketBoardCurrentData("Europe", carrotPudding)
+```
