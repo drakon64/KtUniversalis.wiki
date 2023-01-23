@@ -22,10 +22,10 @@ suspend fun suspendGetCarrotPuddingPrices() {
 
 For Kotlin/JS and JavaScript, all KtUniversalisClient functions return a Promise of the actual return class:
 ```kotlin
-fun getCarrotPuddingPrices() {
+fun getCarrotPuddingPrices() = GlobalScope.promise {
     val carrotPuddingPrices = KtUniversalisClient.getMarketBoardCurrentData("Europe", arrayOf(38264).toIntArray())
 
-    return carrotPuddingPrices.await()
+    return@promise carrotPuddingPrices.await()
 }
 ```
 
