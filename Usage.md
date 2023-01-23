@@ -4,9 +4,18 @@ As KtUniversalis is built on top of Coroutines, functions must be called from an
 
 ```kotlin
 import cloud.drakon.ktuniversalis.KtUniversalisClient
+import kotlinx.coroutines.async
+import kotlinx.coroutines.runBlocking
 
 fun getCarrotPuddingPrices() = runBlocking {
     val carrotPuddingPrices = async { KtUniversalisClient.getMarketBoardCurrentData("Europe", arrayOf(38264).toIntArray()) }
 
-    return carrotPuddingPrices.await()
+    return@runBlocking carrotPuddingPrices.await()
 }
+
+suspend fun suspendGetCarrotPuddingPrices() {
+    val carrotPuddingPrices = KtUniversalisClient.getMarketBoardCurrentData("Europe", arrayOf(38264).toIntArray())
+
+    return carrotPuddingPrices
+}
+```
