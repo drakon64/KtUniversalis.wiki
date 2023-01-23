@@ -31,7 +31,8 @@ fun getCarrotPuddingPrices() = GlobalScope.promise {
 
 ```js
 function getCarrotPuddingPrices() {
-    var carrotPuddingPrices = KtUniversalisClient.getMarketBoardCurrentData("Europe", arrayOf(38264).toIntArray())
+    var carrotPudding = new Int32Array([38264]);
+    var carrotPuddingPrices = KtUniversalisClient.getMarketBoardCurrentData("Europe", carrotPudding)
 
     return carrotPuddingPrices.await()
 }
