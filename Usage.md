@@ -4,5 +4,5 @@ All functions provided by KtUniversalis are provided by the `KtUniversalisClient
 import cloud.drakon.ktuniversalis.KtUniversalisClient
 
 val carrotPudding = arrayOf(38264).toIntArray()
-val marketBoardCurrentData = KtUniversalisClient.getMarketBoardCurrentData("Europe", carrotPudding)
+val marketBoardCurrentData = async { KtUniversalisClient.getMarketBoardCurrentData("Europe", carrotPudding) }
 ```
