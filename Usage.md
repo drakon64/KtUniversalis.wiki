@@ -8,13 +8,15 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.runBlocking
 
 fun getCarrotPuddingPrices() = runBlocking {
-    val carrotPuddingPrices = async { KtUniversalisClient.getMarketBoardCurrentData("Europe", arrayOf(38264).toIntArray()) }
+    val carrotPudding = arrayOf(38264).toIntArray()
+    val carrotPuddingPrices = async { KtUniversalisClient.getMarketBoardCurrentData("Europe", carrotPudding) }
 
     return@runBlocking carrotPuddingPrices.await()
 }
 
 suspend fun suspendGetCarrotPuddingPrices() {
-    val carrotPuddingPrices = KtUniversalisClient.getMarketBoardCurrentData("Europe", arrayOf(38264).toIntArray())
+    val carrotPudding = arrayOf(38264).toIntArray()
+    val carrotPuddingPrices = KtUniversalisClient.getMarketBoardCurrentData("Europe", carrotPudding)
 
     return carrotPuddingPrices
 }
@@ -23,7 +25,8 @@ suspend fun suspendGetCarrotPuddingPrices() {
 For Kotlin/JS and JavaScript, all KtUniversalisClient functions return a Promise of the actual return class:
 ```kotlin
 fun getCarrotPuddingPrices() = GlobalScope.promise {
-    val carrotPuddingPrices = KtUniversalisClient.getMarketBoardCurrentData("Europe", arrayOf(38264).toIntArray())
+    val carrotPudding
+    val carrotPuddingPrices = KtUniversalisClient.getMarketBoardCurrentData("Europe", carrotPudding)
 
     return@promise carrotPuddingPrices.await()
 }
