@@ -1,42 +1,21 @@
-All functions provided by KtUniversalis are provided by the `KtUniversalisClient` Object. As it is an Object, it does not need to be instantiated.
+All functions provided by KtUniversalis are provided by the `KtUniversalis` Object. As it is an Object, it does not need to be instantiated.
 
 As KtUniversalis is built on top of Coroutines, functions must be called from another suspendible function or a coroutine:
 
 ```kotlin
-import cloud.drakon.ktuniversalis.KtUniversalisClient
-import kotlinx.coroutines.async
-import kotlinx.coroutines.runBlocking
-
-fun getCarrotPuddingPrices() = runBlocking {
-    val carrotPudding = arrayOf(38264).toIntArray()
-    val carrotPuddingPrices = async { KtUniversalisClient.getMarketBoardCurrentData("Europe", carrotPudding) }
-
-    return@runBlocking carrotPuddingPrices.await()
-}
+import cloud.drakon.ktuniversalis.KtUniversalis
 
 suspend fun suspendGetCarrotPuddingPrices() {
-    val carrotPudding = arrayOf(38264).toIntArray()
-    val carrotPuddingPrices = KtUniversalisClient.getMarketBoardCurrentData("Europe", carrotPudding)
-
-    return carrotPuddingPrices
+    return KtUniversalis.getMarketBoardCurrentData("Europe", listOf(38264))
 }
 ```
 
-For Kotlin/JS and JavaScript, all KtUniversalisClient functions return a Promise of the actual return class:
-```kotlin
-fun getCarrotPuddingPrices() = GlobalScope.promise {
-    val carrotPudding = arrayOf(38264).toIntArray()
-    val carrotPuddingPrices = KtUniversalisClient.getMarketBoardCurrentData("Europe", carrotPudding)
-
-    return@promise carrotPuddingPrices.await()
-}
-```
+For JavaScript, all KtUniversalis functions return a Promise of the actual return class:
 
 ```js
 function getCarrotPuddingPrices() {
-    var carrotPudding = new Int32Array([38264]);
-    var carrotPuddingPrices = KtUniversalisClient.getMarketBoardCurrentData("Europe", carrotPudding)
+    let carrotPuddingPrices = KtUniversalisClient.getMarketBoardCurrentData("Europe", [38264])
 
-    return carrotPuddingPrices.await()
+    return await carrotPuddingPrices
 }
 ```
