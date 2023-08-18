@@ -46,8 +46,8 @@ var ktuniversalis = require("ktuniversalis").cloud.drakon.ktuniversalis.KtUniver
 
 let carrotPuddingPrices = await ktuniversalis.getMarketBoardCurrentData("Europe", [38264])
 
-let carrotPuddingHistogram = ktuniversalis.toObject(carrotPuddingPrices.stackSizeHistogram) // To convert a Map to an Object
-let carrotPuddingListings = carrotPuddingPrices.listings.toArray() // To convert an ArrayList to an Array
+let carrotPuddingHistogram = ktuniversalis.toObject(carrotPuddingPrices.stackSizeHistogram) // To convert a Kotlin Map to a JavaScript Object
+let carrotPuddingListings = carrotPuddingPrices.listings.toArray() // To convert a Kotlin ArrayList to a JavaScript Array
 
 console.log(carrotPuddingHistogram)
 console.log(carrotPuddingListings)
