@@ -52,4 +52,5 @@ let carrotPuddingLastUploadTime = Number(carrotPuddingPrices.lastUploadTime.toSt
 
 console.log(carrotPuddingHistogram)
 console.log(carrotPuddingListings)
+console.log(carrotPuddingLastUploadTime)
 ```
