@@ -46,11 +46,9 @@ var ktuniversalis = require("ktuniversalis").cloud.drakon.ktuniversalis.KtUniver
 
 let carrotPuddingPrices = await ktuniversalis.getMarketBoardCurrentData("Europe", [38264])
 
-let carrotPuddingHistogram = ktuniversalis.toObject(carrotPuddingPrices.stackSizeHistogram) // To convert a Kotlin Map to a JavaScript Object
 let carrotPuddingListings = carrotPuddingPrices.listings.toArray() // To convert a Kotlin ArrayList to a JavaScript Array
 let carrotPuddingLastUploadTime = Number(carrotPuddingPrices.lastUploadTime.toString()) // To convert a Kotlin Long to a JavaScript Number. This is safe because the Long type is only used for timestamps.
 
-console.log(carrotPuddingHistogram)
 console.log(carrotPuddingListings)
 console.log(carrotPuddingLastUploadTime)
 ```
