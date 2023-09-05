@@ -7,7 +7,7 @@ import cloud.drakon.ktuniversalis.KtUniversalis
 import kotlinx.coroutines.coroutineScope
 
 suspend fun getCarrotPuddingPrices() = coroutineScope {
-    return@coroutineScope KtUniversalis.getMarketBoardCurrentData("Europe", listOf(38264))
+    return@coroutineScope KtUniversalis.getMarketBoardCurrentData("Europe", 38264)
 }
 ```
 
@@ -16,13 +16,10 @@ suspend fun getCarrotPuddingPrices() = coroutineScope {
 import cloud.drakon.ktuniversalis.KtUniversalis;
 import cloud.drakon.ktuniversalis.entities.CurrentlyShown;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
 import java.util.concurrent.ExecutionException;
 
 public final class carrotPudding {
-    final List<Integer> carrotPuddingItemId = new ArrayList<>(Collections.singletonList(38264));
+    final int carrotPuddingItemId = 38264;
 
     public CurrentlyShown carrotPuddingPrices() throws ExecutionException, InterruptedException {
         return KtUniversalis.getMarketBoardCurrentData("Europe", carrotPuddingItemId).get();
@@ -35,7 +32,7 @@ For JavaScript, all KtUniversalis functions return a Promise of the actual retur
 ```js
 var ktuniversalis = require("ktuniversalis").cloud.drakon.ktuniversalis
 
-let carrotPuddingPrices = ktuniversalis.getMarketBoardCurrentData("Europe", [38264])
+let carrotPuddingPrices = ktuniversalis.getMarketBoardCurrentData("Europe", 38264)
 
 console.log(await carrotPuddingPrices)
 ```
@@ -44,7 +41,7 @@ As the JavaScript version of `KtUniversalis` returns Kotlin types rather than Ja
 ```js
 var ktuniversalis = require("ktuniversalis").cloud.drakon.ktuniversalis.KtUniversalis
 
-let carrotPuddingPrices = await ktuniversalis.getMarketBoardCurrentData("Europe", [38264])
+let carrotPuddingPrices = await ktuniversalis.getMarketBoardCurrentData("Europe", 38264)
 
 let carrotPuddingListings = carrotPuddingPrices.listings.toArray() // To convert a Kotlin ArrayList to a JavaScript Array
 let carrotPuddingLastUploadTime = Number(carrotPuddingPrices.lastUploadTime.toString()) // To convert a Kotlin Long to a JavaScript Number. This is safe because the Long type is only used for timestamps.
