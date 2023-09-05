@@ -11,7 +11,7 @@ suspend fun getCarrotPuddingPrices() = coroutineScope {
 }
 ```
 
-`KtUniversalis` can be used from Java by appending method names with `Async`. These return a `CompletableFuture` of the actual return class:
+`KtUniversalis` can be used from Java. A `CompletableFuture` is returned by functions on this platform:
 ```java
 import cloud.drakon.ktuniversalis.KtUniversalis;
 import cloud.drakon.ktuniversalis.entities.CurrentlyShown;
@@ -25,7 +25,7 @@ public final class carrotPudding {
     final List<Integer> carrotPuddingItemId = new ArrayList<>(Collections.singletonList(38264));
 
     public CurrentlyShown carrotPuddingPrices() throws ExecutionException, InterruptedException {
-        return KtUniversalis.getMarketBoardCurrentDataAsync("Europe", carrotPuddingItemId, null, null, null, null, null, null, null).get();
+        return KtUniversalis.getMarketBoardCurrentData("Europe", carrotPuddingItemId).get();
     }
 }
 ```
@@ -33,7 +33,7 @@ public final class carrotPudding {
 For JavaScript, all KtUniversalis functions return a Promise of the actual return class:
 
 ```js
-var ktuniversalis = require("ktuniversalis").cloud.drakon.ktuniversalis.KtUniversalis
+var ktuniversalis = require("ktuniversalis").cloud.drakon.ktuniversalis
 
 let carrotPuddingPrices = ktuniversalis.getMarketBoardCurrentData("Europe", [38264])
 
