@@ -32,7 +32,7 @@ For JavaScript, all KtUniversalis functions return a Promise of the actual retur
 ```js
 var ktuniversalis = require("ktuniversalis").cloud.drakon.ktuniversalis
 
-let carrotPuddingPrices = ktuniversalis.getMarketBoardCurrentData("Europe", 38264)
+let carrotPuddingPrices = ktuniversalis.getMarketBoardCurrentDataByRegion("Europe", 38264)
 
 console.log(await carrotPuddingPrices)
 ```
@@ -43,9 +43,7 @@ var ktuniversalis = require("ktuniversalis").cloud.drakon.ktuniversalis.KtUniver
 
 let carrotPuddingPrices = await ktuniversalis.getMarketBoardCurrentData("Europe", 38264)
 
-let carrotPuddingListings = carrotPuddingPrices.listings.toArray() // To convert a Kotlin ArrayList to a JavaScript Array
 let carrotPuddingLastUploadTime = Number(carrotPuddingPrices.lastUploadTime.toString()) // To convert a Kotlin Long to a JavaScript Number. This is safe because the Long type is only used for timestamps.
 
-console.log(carrotPuddingListings)
 console.log(carrotPuddingLastUploadTime)
 ```
